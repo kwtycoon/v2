@@ -11,8 +11,8 @@
     }
 </script>
 
-
     <link rel="stylesheet" href="/v2/splash-7c9f22324e49bfef.css" integrity="sha384-G7/5dF/eefQ9DULHeoZ9Ny8C3UjwaPX0oVFp8iNbH6JmL9rBg6Q/3ErGO6MLdNhJ"/>
+    <link rel="stylesheet" href="assets/css/launch.css">
     <script type="module" src="assets/js/kwwhat_analyze.js"></script>
     <link rel="stylesheet" href="assets/css/protocol_feed.css">
     <script type="module" src="assets/js/protocol_feed.js"></script>
@@ -87,7 +87,7 @@
 
         /* Game mode: fullscreen canvas when splash is removed */
         body.game-mode {
-            background: #1a1a2e;
+            background: #0a1624;
         }
 
         /* Bevy canvas (created by WASM) - fill viewport in game mode */
@@ -98,23 +98,8 @@
             touch-action: none;
         }
 
-        #game-launch {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            display: grid;
-            place-content: center;
-            justify-items: center;
-            gap: 1rem;
-            background: #0a1624;
-            color: #faf8ee;
-            font: 600 18px Inter, sans-serif;
-            text-align: center;
-        }
-        #game-launch[hidden] { display: none; }
-        #game-launch a { color: #74e9b0; text-decoration: underline; }
-
         /* Splash page overlays the game canvas */
+        body.game-mode #splash-page { display: none; }
         #splash-page {
             position: fixed;
             top: 0;
@@ -209,33 +194,14 @@
     <script>
         let started = false;
         function showGame() {
-            const splash = document.getElementById('splash-page');
-            splash.style.display = 'none';
             document.body.classList.remove('gradient-bg', 'font-inter', 'text-white', 'overflow-x-hidden');
             document.body.classList.add('game-mode');
             if (started) {
-                document.querySelector('canvas')?.focus();
+                if (document.getElementById('game-launch').hidden) document.querySelector('canvas')?.focus();
                 return;
             }
             started = true;
-            const launch = document.getElementById('game-launch');
-            launch.hidden = false;
-            const gl = document.createElement('canvas').getContext('webgl2');
-            if (!gl || !window.WebAssembly) {
-                document.getElementById('launch-status').textContent =
-                    'Kilowatt Tycoon needs WebAssembly and WebGL 2. Enable hardware acceleration and reload.';
-                launch.querySelector('.alternate-view').hidden = true;
-                return;
-            }
-            gl.getExtension('WEBGL_lose_context')?.loseContext();
-            loadGame().then(() => {
-                launch.hidden = true;
-                document.querySelector('body.game-mode > canvas')?.focus();
-            }).catch(error => {
-                console.error(error);
-                document.getElementById('launch-status').textContent =
-                    'Could not start the game. Check WebGL 2 support and reload.';
-            });
+            launchGame(loadGame);
         }
 
         function startGame() {
@@ -246,7 +212,6 @@
         function showSplash() {
             const splash = document.getElementById('splash-page');
             if (splash) {
-                splash.style.display = 'block';
                 splash.scrollTop = 0;
                 document.body.classList.add('gradient-bg', 'font-inter', 'text-white', 'overflow-x-hidden');
                 document.body.classList.remove('game-mode');
@@ -259,7 +224,7 @@
             else showSplash();
         });
 
-        // If page loads with #play hash, start game automatically
+        // Configure both the landing page and the loading screen links.
         window.addEventListener('DOMContentLoaded', function() {
             const alternate = new URL(location.href);
             const classic = alternate.searchParams.get('view') === '2d';
@@ -270,20 +235,46 @@
                 link.textContent = classic ? 'Play in 3D' : 'Play in 2D';
             }
             document.getElementById('play-mode').textContent = classic ? '2D' : '3D';
-            if (window.location.hash === '#play') {
-                history.replaceState({ view: 'splash' }, '', location.pathname + location.search);
-                startGame();
-            }
         });
     </script>
 </head>
 <body class="gradient-bg font-inter text-white overflow-x-hidden">
 
-<div id="game-launch" hidden>
-    <img src="assets/ui/logo_mark.png" width="80" height="80" alt="Kilowatt Tycoon">
-    <p id="launch-status" role="status">Loading Kilowatt Tycoon…</p>
-    <a class="alternate-view" href="?view=2d#play">Play in 2D</a>
-</div>
+<section id="game-launch" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="68210821" data-model-bytes="164284596" hidden>
+    <div class="launch-photos" aria-hidden="true"></div>
+    <div class="launch-header">
+        <img class="launch-logo" src="assets/ui/logo_full.png" alt="Kilowatt Tycoon">
+        <a class="alternate-view" href="?view=2d#play">Play in 2D</a>
+    </div>
+    <div class="launch-footer">
+        <div class="launch-readout">
+            <p id="launch-status" role="status">Starting the game</p>
+            <span id="launch-percent" aria-hidden="true">0%</span>
+            <button type="button" id="launch-retry" hidden>Try again</button>
+        </div>
+        <div id="launch-meter" role="progressbar" aria-label="Game loading progress"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="launch-fill"></div>
+        </div>
+        <div class="launch-tips">
+            <p><strong>Tip</strong> <span id="launch-tip"></span></p>
+            <div class="launch-controls">
+                <button type="button" aria-label="Previous tip" id="launch-prev"></button>
+                <span id="launch-position"></span>
+                <button type="button" aria-label="Next tip" id="launch-next"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- A direct play link starts before the landing page can flash on screen. -->
+<script src="assets/js/launch.js"></script>
+<script>
+    if (location.hash === '#play') {
+        history.replaceState({ view: 'splash' }, '', location.pathname + location.search);
+        startGame();
+    }
+</script>
 
 <!-- Portrait mode rotation prompt (hidden in landscape via CSS media query) -->
 <div id="rotate-prompt">
