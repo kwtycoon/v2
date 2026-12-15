@@ -16,7 +16,9 @@ Start with `cargo v2`. In the picker, use **Rotate models** to see the full figu
 
 During play, select your operator or press **O** with the selection tool active. The camera follows the operator on a walk and frames the cabinet when they start work. Press **F8** for a solo portrait. Use **C** to cycle through the face, hands, equipment, shoes and full figure. The third press frames Ant’s connector face. Scroll to zoom and drag with the middle mouse button to turn around the selected detail. Press **Esc** to leave the photo.
 
-For a group photo, press **G** during the visit. The guests only appear during the photo and do not grant additional perks. Press **Esc** to leave the photo, then **O** or **Esc** to return to your previous camera.
+For a group photo, press **G** during the visit. A moving operator stops to pose and resumes the route after the photo. The guests only appear during the photo and do not grant additional perks. Press **Esc** to leave the photo, then **O** or **Esc** to return to your previous camera.
+
+During a **Connector stuck** call, click **Watch** to follow the work at the vehicle. The [service rig](../../live/host/motion/release.rs) moves the wrist, fingers and thumb of a shared [glove](service.glb) separately. Ant has two additional pairs of arm segments so she can put away the connector from her portrait and support the live plug.
 
 ## Check the bundled models
 
@@ -49,6 +51,8 @@ python -m pip install bpy==5.3.1 numpy==2.5.5
 python v2/tools/operators/studio.py ant --draft --preview --close --yaw 16 --pitch 6
 ```
 
+Run `python v2/tools/operators/service.py` to rebuild the shared glove, tester and sleeves in `service.glb`. Run `node v2/tools/operators/check.mjs` to check its eight pivots along with the three operator models. The tester attaches to the palm. Keep the centre of its rubber face aligned with `SENSOR` in [release.rs](../../live/host/motion/release.rs).
+
 Ant’s source geometry is included for offline builds. To restore it from the original Grab3D download, run `python v2/tools/operators/extract_head.py /path/to/cache/business-woman.glb`. The [extractor](../../tools/operators/extract_head.py) checks the SHA-256 hash and keeps the embedded JPEGs and UV coordinates intact.
 
 Use `ant`, `mallard` or `doc`. **The default export replaces the named game GLB** after baking. Use `--out /tmp/variant.glb` to keep an experiment separate. The faster `--draft` skips the contact bake and procedural maps, and defaults to `/tmp/<name>.glb`. The release checks expect the full bake.
@@ -68,7 +72,8 @@ node v2/tools/operators/check.mjs
 - Each module builds in metres, facing Blender −Y with +Z up. Soles start at Z = 0. The exporter converts to glTF +Y up and +Z forward.
 - [Studio helpers](../../tools/operators/studio.py) evaluate modifiers and join geometry by joint, keeping one primitive per material on each joint. [Surface tools](../../tools/operators/surfaces.py) generate tileable colour, normal and metallic-roughness maps. Cycles bakes close contact shading into vertex colours within 6.8 cm. The game lights and shadows the whole figure, and [filters the maps](../../live/operators/finishes.rs) as the camera pulls back.
 - Each `part(name, pivot)` uses an absolute pivot. The root `Base` holds both legs and the footwear. `Chest` pivots at the waist, with `Head`, `ArmL` and `ArmR` as children. Left means the operator’s left, on the viewer’s right.
-- Ant's `Lids` mesh sits under `Head`. It contains two glTF morph targets, `HalfBlink` and `Blink`. The intermediate shape follows the bulge of the cornea. The lashes turn down with the lids. Both weights default to zero and the game times each blink.
-- Her demonstration plug shares the contact layout of the live CCS1 lead. It has three upper sockets, two empty recesses, a pair of segmented DC contacts and a keyed seal. The offline check casts rays through all seven openings in the exported model, checks for springs only at the five active positions and verifies the raised DC+ mark on the left of the cable face. Wear belongs to the installed charging leads. Inspect those with **I** while following a customer or with a charger selected.
+- Ant and Mallard each have a `Lids` mesh under `Head`. Two glTF morph targets, `HalfBlink` and `Blink`, follow the curvature of each eye. Both weights default to zero. Each operator has an independent blink cycle.
+- The `Plumes` child shares the `Head` pivot. The individual vanes fade between 14 and 22 metres on desktop. WebGL2 culls them at 18 metres. The underlying coat, white collar, eyes, glasses and bill stay visible at every distance.
+- Ant’s demonstration plug shares the contact layout of the live CCS1 lead. It has three upper sockets, two empty recesses, a pair of segmented DC contacts and a keyed seal. The offline check casts rays through all seven openings in the exported model, checks for springs only at the five active positions and verifies the raised DC+ mark on the left of the cable face. Wear belongs to the installed charging leads. Inspect those with **I** while following a customer or with a charger selected.
 - Mallard’s `WristL` and `WristR` counter-rotate to keep the case and drink upright. Doc’s `WristR` moves the meter, and his `Tail` pivots from `Base`. Ant’s hands rotate with the connector about one common axis. The fingers are sculpted around each grip. [Studio gestures](../../live/operators.rs) use rigid joint transforms. [Station movement](../../live/host/motion.rs) adds leg and shoulder motion, foot placement and gestures for guard duty and repairs.
 - If you reposition a foot, update the sole centres and shadow in [host.rs](../../live/host.rs), the geometry checks and the affected model export together.

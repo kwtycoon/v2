@@ -81,7 +81,7 @@ body:not(.game-mode) #game-launch, #game-launch[hidden], #game-launch [hidden] {
   mask: var(--icon) center / contain no-repeat;
 }
 #game-launch .alternate-view::before {
-  --icon: url("../../v2/art/icons/layers.png");
+  --icon: url("../ui/icons/launch_layers.png");
   color: var(--mint);
 }
 .launch-readout {
@@ -96,7 +96,7 @@ body:not(.game-mode) #game-launch, #game-launch[hidden], #game-launch [hidden] {
   gap: .36em;
 }
 #launch-status::before {
-  --icon: url("../../v2/art/icons/zap.png");
+  --icon: url("../ui/icons/launch_zap.png");
   color: var(--amber);
   margin-left: -.22em;
   width: 1.26em;
@@ -155,10 +155,10 @@ body:not(.game-mode) #game-launch, #game-launch[hidden], #game-launch [hidden] {
   background-color: #18283a;
   color: #faf8ee;
 }
-#launch-prev { --icon: url("../../v2/art/icons/prev.png"); }
-#launch-next { --icon: url("../../v2/art/icons/next.png"); }
+#launch-prev { --icon: url("../ui/icons/launch_prev.png"); }
+#launch-next { --icon: url("../ui/icons/launch_next.png"); }
 #game-launch.failed #launch-status { font-size: .8em; max-width: 34em; line-height: 1.35; }
-#game-launch.failed #launch-status::before { --icon: url("../../v2/art/icons/warning.png"); }
+#game-launch.failed #launch-status::before { --icon: url("../ui/icons/launch_warning.png"); }
 #game-launch.failed #launch-retry { color: #092726; background: var(--mint); }
 #game-launch.failed :is(#launch-percent, #launch-meter, .launch-tips) { display: none; }
 

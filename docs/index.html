@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="kwtycoon-source" content="755f1ccdeadaab356f6b1ce8b291e2a03b7cb622">
     <!-- Trunk build directives -->
     <script>
     async function loadGame() {
-        const bindings = await import("/v2/kilowatt_tycoon-255da83f852159f7.js");
-        const wasm = await bindings.default({ module_or_path: "/v2/kilowatt_tycoon-255da83f852159f7_bg.wasm" });
+        const bindings = await import("/v2/kilowatt_tycoon-b8c24c6c12a940e9.js");
+        const wasm = await bindings.default({ module_or_path: "/v2/kilowatt_tycoon-b8c24c6c12a940e9_bg.wasm" });
         window.wasmBindings = bindings;
         dispatchEvent(new CustomEvent("TrunkApplicationStarted", { detail: { wasm } }));
     }
 </script>
 
+
     <link rel="stylesheet" href="/v2/splash-7c9f22324e49bfef.css" integrity="sha384-G7/5dF/eefQ9DULHeoZ9Ny8C3UjwaPX0oVFp8iNbH6JmL9rBg6Q/3ErGO6MLdNhJ"/>
-    <link rel="stylesheet" href="assets/css/launch.css">
+    <link rel="stylesheet" href="assets/css/launch.css?v=cdd22bb4bd6ab7e5">
     <script type="module" src="assets/js/kwwhat_analyze.js"></script>
-    <link rel="stylesheet" href="assets/css/protocol_feed.css">
-    <script type="module" src="assets/js/protocol_feed.js"></script>
+    <link rel="stylesheet" href="assets/css/protocol_feed.css?v=4538b85625d3bc0a">
+    <script type="module" src="assets/js/protocol_feed.js?v=fd7afb4cafcac3ac"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -215,6 +217,12 @@
                 splash.scrollTop = 0;
                 document.body.classList.add('gradient-bg', 'font-inter', 'text-white', 'overflow-x-hidden');
                 document.body.classList.remove('game-mode');
+                if (started && document.getElementById('game-launch').hidden) {
+                    document.getElementById('play-label').textContent = 'RETURN TO GAME';
+                    document.querySelector('#hero .hero-subtitle').textContent = 'Your game is still open.';
+                    document.querySelector('#hero .hero-desc').textContent =
+                        'Pick up where you left off. Reloading the page ends the session and keeps only saved progress.';
+                }
             }
         }
 
@@ -235,12 +243,18 @@
                 link.textContent = classic ? 'Play in 3D' : 'Play in 2D';
             }
             document.getElementById('play-mode').textContent = classic ? '2D' : '3D';
+            if (hasCompanyOnDevice()) {
+                document.getElementById('play-label').textContent = 'RETURN TO GAME';
+                document.querySelector('#hero .hero-subtitle').textContent = 'Welcome back. Your next shift is waiting.';
+                document.querySelector('#hero .hero-desc').textContent =
+                    'Continue your company or try this week’s three-day challenge. Your stations stay safe while you’re away.';
+            }
         });
     </script>
 </head>
 <body class="gradient-bg font-inter text-white overflow-x-hidden">
 
-<section id="game-launch" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="68210821" data-model-bytes="164284596" hidden>
+<section id="game-launch" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="72425395" data-model-bytes="257815336" hidden>
     <div class="launch-photos" aria-hidden="true"></div>
     <div class="launch-header">
         <img class="launch-logo" src="assets/ui/logo_full.png" alt="Kilowatt Tycoon">
@@ -268,7 +282,7 @@
 </section>
 
 <!-- A direct play link starts before the landing page can flash on screen. -->
-<script src="assets/js/launch.js"></script>
+<script src="assets/js/launch.js?v=ac87c8b630548a67"></script>
 <script>
     if (location.hash === '#play') {
         history.replaceState({ view: 'splash' }, '', location.pathname + location.search);
@@ -367,7 +381,7 @@
                     <button onclick="startGame()" class="group relative bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-[#DCF251] hover:to-orange-500 px-12 py-5 rounded-xl font-bold text-xl text-white transition-all duration-300 transform hover:scale-105 electric-glow">
                         <div class="flex items-center space-x-3">
                             <i class="fas fa-play text-2xl"></i>
-                            <span>PLAY NOW · <span id="play-mode">3D</span></span>
+                            <span><span id="play-label">PLAY NOW</span> · <span id="play-mode">3D</span></span>
                         </div>
                         <div class="absolute inset-0 bg-white/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </button>
