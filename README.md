@@ -12,6 +12,12 @@ Use a browser with WebGL 2 and hardware acceleration. The first 3D launch downlo
 
 This is a preview build. Leaderboard submission and production analytics are disabled. Export any charging data you want to keep before reloading.
 
+## Dirtworks Depot
+
+[Play the quarry](https://kwtycoon.github.io/v2/?dirtworks=1#play) with Antonia Watts. Press **Start day** to open six charging bays to the fleet. This preview leaves your saved company alone.
+
+Watch the 30-second trailer in [English](https://kwtycoon.github.io/v2/videos/) or [Québec French](https://kwtycoon.github.io/v2/videos/?lang=fr-CA). Switch between 1080p and 4K, or use the chapters to replay Pat’s answer and the MCS connection.
+
 ## Project
 
 The [game repository](https://github.com/kwtycoon/kilowatt-tycoon) contains the project and its [v2 development branch](https://github.com/kwtycoon/kilowatt-tycoon/tree/v2). The [main release](https://kwtycoon.com/) is hosted separately.
