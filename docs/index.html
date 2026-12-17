@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="kwtycoon-source" content="4583c55ab45b706e4c44143452b7019faa3fe146">
+    <meta name="kwtycoon-source" content="530ff6e6129a8fe470a052fbc07479b9c6c4eeef">
     <!-- Trunk build directives -->
     <script>
     async function loadGame(compileEngine) {
         const [bindings, module] = await Promise.all([
-            import("/v2/kilowatt_tycoon-16b798c8233d84b8.js"),
-            compileEngine("/v2/kilowatt_tycoon-16b798c8233d84b8_bg.wasm"),
+            import("/v2/kilowatt_tycoon-7d21eba5e815d7c3.js"),
+            compileEngine("/v2/kilowatt_tycoon-7d21eba5e815d7c3_bg.wasm"),
         ]);
         const wasm = await bindings.default({ module_or_path: module });
         window.wasmBindings = bindings;
@@ -148,7 +148,7 @@
 </head>
 <body>
 
-<section id="game-launch" data-boot="v2/start-a284327c90a73737.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="74454125" data-packed="gzip" hidden>
+<section id="game-launch" data-boot="v2/start-a284327c90a73737.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="74122117" data-packed="gzip" hidden>
     <div class="launch-photos" aria-hidden="true"></div>
     <div class="launch-header">
         <img class="launch-logo" src="assets/ui/logo_full.png" alt="Kilowatt Tycoon">
