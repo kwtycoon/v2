@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="kwtycoon-source" content="530ff6e6129a8fe470a052fbc07479b9c6c4eeef">
+    <meta name="kwtycoon-source" content="a265a273c8505b55c58b96e3b3039ce1195bc70d">
     <!-- Trunk build directives -->
     <script>
     async function loadGame(compileEngine) {
         const [bindings, module] = await Promise.all([
-            import("/v2/kilowatt_tycoon-7d21eba5e815d7c3.js"),
-            compileEngine("/v2/kilowatt_tycoon-7d21eba5e815d7c3_bg.wasm"),
+            import("/v2/kilowatt_tycoon-f807321641e64bb5.js"),
+            compileEngine("/v2/kilowatt_tycoon-f807321641e64bb5_bg.wasm"),
         ]);
         const wasm = await bindings.default({ module_or_path: module });
         window.wasmBindings = bindings;
@@ -17,7 +17,7 @@
 
 
     <link rel="stylesheet" href="/v2/splash-610926942e3fdb20.css" integrity="sha384-564gBY18rd4QQ0MO1B/6wUARGeLXrqCVjwMyEqoMzKJk7pZLhN7abHy0Kp5z4gIT"/>
-    <link rel="stylesheet" href="assets/css/launch.css?v=961448196">
+    <link rel="stylesheet" href="assets/css/launch.css?v=3243076910">
     <script type="module" src="assets/js/kwwhat_analyze.js"></script>
     <link rel="stylesheet" href="assets/css/protocol_feed.css">
     <script type="module" src="assets/js/protocol_feed.js"></script>
@@ -93,6 +93,7 @@
         let started = false;
         function showGame() {
             document.body.classList.add('game-mode');
+            kwAudio.visibility();
             if (started) {
                 if (document.getElementById('game-launch').hidden) document.querySelector('canvas')?.focus();
                 return;
@@ -110,6 +111,7 @@
             const splash = document.getElementById('splash-page');
             if (splash) {
                 document.body.classList.remove('game-mode');
+                kwAudio.visibility();
                 splash.scrollTo({ top: 0, behavior: 'instant' });
                 if (started && document.getElementById('game-launch').hidden) {
                     document.getElementById('play-label').textContent = 'RETURN TO GAME';
@@ -148,10 +150,11 @@
 </head>
 <body>
 
-<section id="game-launch" data-boot="v2/start-a284327c90a73737.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="74122117" data-packed="gzip" hidden>
+<section id="game-launch" data-boot="v2/start-ecf190e48ac7d31b.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="74862197" data-packed="gzip" hidden>
     <div class="launch-photos" aria-hidden="true"></div>
     <div class="launch-header">
         <img class="launch-logo" src="assets/ui/logo_full.png" alt="Kilowatt Tycoon">
+        <button id="launch-audio" type="button" aria-label="Game sound" aria-pressed="false" aria-keyshortcuts="F9" hidden><span>Sound off</span></button>
         <a class="alternate-view" href="?view=2d#play">Play in 2D</a>
     </div>
     <form id="launch-choice" hidden>
@@ -218,7 +221,8 @@
 </aside>
 
 <!-- A direct play link starts before the landing page can flash on screen. -->
-<script src="assets/js/launch.js?v=3119539851"></script>
+<script src="assets/js/audio.js?v=3544035623"></script>
+<script src="assets/js/launch.js?v=2269048544"></script>
 <script>
     if (location.hash === '#play') {
         history.replaceState({ view: 'splash' }, '', location.pathname + location.search);
