@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="kwtycoon-source" content="0da499b573b46b89358292c63a3bc2ca181172af">
+    <meta name="kwtycoon-source" content="33c050e86a195c7734e34f892eb29c6b3c5ad808">
     <!-- Trunk build directives -->
     <script>
     async function loadGame(compileEngine) {
         const [bindings, module] = await Promise.all([
-            import("/v2/kilowatt_tycoon-af0cb02bfffc455a.js"),
-            compileEngine("/v2/kilowatt_tycoon-af0cb02bfffc455a_bg.wasm"),
+            import("/v2/kilowatt_tycoon-7d9a91c0911ba427.js"),
+            compileEngine("/v2/kilowatt_tycoon-7d9a91c0911ba427_bg.wasm"),
         ]);
         const wasm = await bindings.default({ module_or_path: module });
         window.wasmBindings = bindings;
@@ -75,6 +75,11 @@
     }
     </script>
 
+    <!-- The launcher needs the route even on previews with analytics removed. -->
+    <script>
+    const siteOpening = /^#(embed|site)=/.test(location.hash);
+    </script>
+
 
     <link rel="stylesheet" href="assets/css/landing.css?v=dd0ad87a2125">
     <style>
@@ -99,7 +104,7 @@
                 return;
             }
             started = true;
-            launchGame(loadGame);
+            launchGame(loadGame, siteOpening);
         }
 
         function startGame() {
@@ -150,7 +155,7 @@
 </head>
 <body>
 
-<section id="game-launch" data-boot="v2/start-ecf190e48ac7d31b.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="74868158" data-packed="gzip" hidden>
+<section id="game-launch" data-boot="v2/start-f8bfebce8fa84a24.bin" data-station="v2/station-745cd3fbe044c21d.bin" data-full="full" aria-label="Starting Kilowatt Tycoon" data-engine-bytes="75554161" data-packed="gzip" hidden>
     <div class="launch-photos" aria-hidden="true"></div>
     <div class="launch-header">
         <img class="launch-logo" src="assets/ui/logo_full.png" alt="Kilowatt Tycoon">
@@ -222,9 +227,11 @@
 
 <!-- A direct play link starts before the landing page can flash on screen. -->
 <script src="assets/js/audio.js?v=3551027750"></script>
-<script src="assets/js/launch.js?v=2269048544"></script>
+<script src="assets/js/launch.js?v=1877273113"></script>
 <script>
-    if (location.hash === '#play') {
+    if (siteOpening) {
+        showGame();
+    } else if (location.hash === '#play') {
         history.replaceState({ view: 'splash' }, '', location.pathname + location.search);
         startGame();
     }

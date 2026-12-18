@@ -12,6 +12,12 @@ Use a browser with WebGL 2 and hardware acceleration. The first 3D launch downlo
 
 This is a preview build. Leaderboard submission and production analytics are disabled. Export any charging data you want to keep before reloading.
 
+## Frostpeak Resort
+
+[Open Frostpeak with Mallard](https://kwtycoon.github.io/v2/?mute=1&frostpeak=1#play) and press **Start day**. Six road bays serve cars and four trail lanes serve snowmobiles. This practice shift leaves your saved company untouched.
+
+For a different location, choose **Explore sites** in the 3D company menu. All eight sites are ready for a practice shift, including the curbside chargers on Canal Street.
+
 ## Dirtworks Depot
 
 [Play the quarry](https://kwtycoon.github.io/v2/?dirtworks=1#play) with Antonia Watts. Press **Start day** to open six charging bays to the fleet. This preview leaves your saved company alone.
